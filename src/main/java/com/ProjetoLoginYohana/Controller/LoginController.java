@@ -28,7 +28,7 @@ public class LoginController {
 
     @PostMapping ("/auth")
     public ResponseEntity<Login> post(@RequestBody Login loginDetails) {
-        Login authenticatedUsuario = loginService.authenticated(loginDetails.getUsuario (), loginDetails.getSenha());
+        Login authenticatedUsuario = service.authenticated(loginDetails.getUsuario (), loginDetails.getSenha());
         
         if (authenticatedUsuario != null) {
         	authenticatedUsuario.setSenha(null);
